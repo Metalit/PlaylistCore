@@ -345,27 +345,23 @@ namespace PlaylistCore {
                         // add all songs to the playlist object
                         std::vector<BeatmapLevel*> foundSongs;
                         for (auto itr = songs.begin(); itr != songs.end();) {
-                            if (levelIds.contains(itr->levelid))
-                                itr = songs.erase(itr);
-                            else {
-                                levelIds.insert(itr->levelid);
-                                if (auto search = MetaCore::Songs::FindLevel(itr->levelid))
-                                    foundSongs.emplace_back(search);
-                                else if (itr->hash) {
-                                    LOG_INFO("level id {} not found, attempting to use hash", itr->levelid);
-                                    if (auto search = MetaCore::Songs::FindLevel(*itr->hash)) {
-                                        // fix levelid and hash
-                                        itr->levelid = *itr->hash;
-                                        itr->hash = MetaCore::Songs::GetHash(itr->levelid);
-                                        if (itr->hash->empty())
-                                            itr->hash = std::nullopt;
-                                        foundSongs.emplace_back(search);
-                                    } else
-                                        LOG_ERROR("level id {} not found", *itr->hash);
-                                } else
-                                    LOG_ERROR("level id {} not found", itr->levelid);
-                                itr++;
+                            auto level = MetaCore::Songs::FindLevel(itr->levelid);
+                            if (!level && itr->hash) {
+                                level = API::Loading::GetLevelByHash(*itr->hash);
+                                if (level)
+                                    itr->levelid = static_cast<std::string>(level->levelID);
                             }
+
+                            // Deduplicate after resolving aliases to the same level.
+                            if (!levelIds.insert(level ? static_cast<std::string>(level->levelID) : itr->levelid).second) {
+                                itr = songs.erase(itr);
+                                continue;
+                            }
+                            if (level)
+                                foundSongs.emplace_back(level);
+                            else
+                                LOG_ERROR("level id {} not found", itr->levelid);
+                            ++itr;
                         }
                         // save removed duplicates
                         playlist->Save();
