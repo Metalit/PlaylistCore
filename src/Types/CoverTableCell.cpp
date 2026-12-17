@@ -1,7 +1,7 @@
 #include "CustomTypes/CoverTableCell.hpp"
 
 #include "Main.hpp"
-#include "bsml/shared/BSML-Lite.hpp"
+#include "bsml/BSML-Lite.hpp"
 
 #include "GlobalNamespace/AnnotatedBeatmapLevelCollectionCell.hpp"
 #include "GlobalNamespace/AnnotatedBeatmapLevelCollectionsGridView.hpp"

@@ -4,11 +4,11 @@
 
 #include "PlaylistCore.hpp"
 #include "Settings.hpp"
-#include "beatsaber-hook/shared/hooking.hpp"
-#include "beatsaber-hook/shared/utils.hpp"
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/Helpers/getters.hpp"
-#include "songcore/shared/SongCore.hpp"
+#include "beatsaber-hook/hooking.hpp"
+#include "beatsaber-hook/utils.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/Helpers/getters.hpp"
+#include "songcore/SongCore.hpp"
 
 #include "GlobalNamespace/AnnotatedBeatmapLevelCollectionCell.hpp"
 #include "GlobalNamespace/AnnotatedBeatmapLevelCollectionsGridView.hpp"

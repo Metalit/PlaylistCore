@@ -1,7 +1,7 @@
 #include "Types/BPList.hpp"
 
 #include "Main.hpp"
-#include "reflectcpp/include/rfl/json.hpp"
+#include "rfl/json.hpp"
 
 namespace rfl {
     template <>

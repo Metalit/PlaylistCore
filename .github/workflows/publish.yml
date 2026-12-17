@@ -1,9 +1,5 @@
 name: Publish
 
-env:
-  module_id: playlistcore
-  published_qmod: PlaylistCore
-
 on:
   workflow_dispatch:
     inputs:
@@ -14,19 +10,22 @@ on:
         description: "Message for release"
         required: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         name: Checkout
         with:
           submodules: true
           lfs: true
 
-      - name: Setup QPM
-        uses: Fernthedev/qpm-action@v1
+      - name: Setup QPM2
+        uses: Fernthedev/qpm-action@v2
         with:
           workflow_token: ${{ secrets.GITHUB_TOKEN }}
           restore: true
@@ -35,39 +34,25 @@ jobs:
 
           publish: late
           publish_token: ${{ secrets.QPM_KEY }}
-          version: ${{ github.event.inputs.release_ver }}
-          tag: v${{ github.event.inputs.release_ver }}
+          version: ${{ inputs.release_ver }}
+          tag: v${{ inputs.release_ver }}
 
-          qpm_release_bin: true
-          qpm_debug_bin: false
-
-          qpm_qmod: ${{ env.published_qmod }}.qmod
-
-      - name: Build & Create QMOD
+      - name: Build and package PlaylistCore
         run: |
-          cd ${GITHUB_WORKSPACE}
-          qpm qmod zip
+          qpm2 qmod zip
+          unzip -p PlaylistCore.qmod mod.json | jq -e --slurpfile qpm qpm2.json '
+            [.dependencies[] | select(.required and .downloadIfMissing) | .id] as $included |
+            [($qpm[0].dependencies + $qpm[0].devDependencies) | to_entries[] | select(.value.qmod == "required") | .key] - $included |
+            if length == 0 then true else error("Missing QMOD downloads for \(join(", "))") end'
+          cp build/debug/libplaylistcore.so build/debug_libplaylistcore.so
 
-      - name: Get Output Names
-        id: names
-        run: |
-          pattern="*.qmod"
-          files=( $pattern )
-          echo QMOD="${files[0]}" >> $GITHUB_OUTPUT
-          cd build
-          pattern="lib${module_id}*.so"
-          files=( $pattern )
-          echo LIB="${files[0]}" >> $GITHUB_OUTPUT
-          cd debug
-          mv ${files[0]} debug_${files[0]}
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
+      # QPM2 adds the QMOD, release library and QPKG before publishing this draft.
+      - name: Upload debug library to draft release
+        uses: softprops/action-gh-release@v3.0.5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          name: ${{ github.event.inputs.release_msg }}
-          tag_name: "v${{ github.event.inputs.release_ver }}"
-          files: |
-            build/${{ steps.names.outputs.LIB }}
-            build/debug/debug_${{ steps.names.outputs.LIB }}
-            ${{ steps.names.outputs.QMOD }}
+          name: ${{ inputs.release_msg }}
+          tag_name: v${{ inputs.release_ver }}
+          target_commitish: ${{ github.sha }}
+          draft: true
+          fail_on_unmatched_files: true
+          files: build/debug_libplaylistcore.so
