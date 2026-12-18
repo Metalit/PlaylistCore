@@ -1,6 +1,6 @@
 #pragma once
 
-#include "metacore/shared/assets.hpp"
+#include "metacore/assets.hpp"
 
 #define DECLARE_ASSET(name, binary)       \
     const IncludedAsset name {            \

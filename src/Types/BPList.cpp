@@ -1,7 +1,7 @@
 #include "Types/BPList.hpp"
 
 #include "Main.hpp"
-#include "reflectcpp/include/rfl/json.hpp"
+#include "rfl/json.hpp"
 
 namespace rfl {
     template <>
@@ -19,6 +19,12 @@ namespace rfl {
             if (!v.hash && !v.levelid)
                 throw std::runtime_error("levelid or hash is required");
             auto levelid = v.levelid ? *v.levelid : CustomLevelPrefixID + *v.hash;
+            // Older PlaylistCore versions saved a pack ID for hash-only songs.
+            if (levelid.starts_with(CustomLevelPackPrefixID)) {
+                auto hash = std::string_view(levelid).substr(CustomLevelPackPrefixID.size());
+                if (hash.size() == 40 && hash.find_first_not_of("0123456789abcdefABCDEF") == std::string_view::npos)
+                    levelid.replace(0, CustomLevelPackPrefixID.size(), CustomLevelPrefixID);
+            }
             return {levelid, v.hash, v.songName, v.key, v.difficulties, v.extraFields};
         }
 

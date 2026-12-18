@@ -1,8 +1,8 @@
 #include "CustomTypes/CustomListSource.hpp"
 
 #include "Main.hpp"
-#include "bsml/shared/BSML-Lite.hpp"
-#include "bsml/shared/BSML/Components/TableView.hpp"
+#include "bsml/BSML-Lite.hpp"
+#include "bsml/BSML/Components/TableView.hpp"
 
 DEFINE_TYPE(PlaylistCore, CustomTableCell);
 DEFINE_TYPE(PlaylistCore, CustomListSource);
