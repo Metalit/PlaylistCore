@@ -70,7 +70,7 @@
       "qmod": "required"
     },
     "songcore": {
-      "versionRange": "^1.3.7",
+      "versionRange": "^1.4.0",
       "qmod": "required"
     },
     "reflectcpp": {
@@ -94,7 +94,7 @@
       "qmod": "required"
     },
     "beatsaverplusplus": {
-      "versionRange": "^0.2.4",
+      "versionRange": "^0.3.0",
       "qmod": "required"
     }
   },
