@@ -84,6 +84,7 @@ target_link_options(${COMPILE_ID} PRIVATE -Wl,--exclude-libs,ALL -Wl,--no-undefi
 
 # Include assets
 include(extern/includes/metacore/assets.cmake)
+add_included_assets(NAMESPACE IncludedAssets)
 
 add_custom_command(
     TARGET ${COMPILE_ID}

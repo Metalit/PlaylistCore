@@ -13,10 +13,10 @@
 
 namespace IncludedAssets {
     namespace Externs {
-        extern "C" uint8_t _binary_LevelPack_png_start[];
-        extern "C" uint8_t _binary_LevelPack_png_end[];
+        extern "C" uint8_t _binary_IncludedAssets_LevelPack_png_start[];
+        extern "C" uint8_t _binary_IncludedAssets_LevelPack_png_end[];
     }
 
     // LevelPack.png
-    DECLARE_ASSET(LevelPack_png, LevelPack_png);
+    DECLARE_ASSET(LevelPack_png, IncludedAssets_LevelPack_png);
 }

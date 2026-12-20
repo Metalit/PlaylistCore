@@ -86,7 +86,7 @@
       "qmod": "required"
     },
     "metacore-bs": {
-      "versionRange": "^1.0.4",
+      "versionRange": "^1.1.0",
       "qmod": "required"
     },
     "web-utils": {
@@ -104,7 +104,7 @@
       "qmod": "none"
     },
     "mod-scripts": {
-      "versionRange": "^1.0.4",
+      "versionRange": "^1.1.0",
       "qmod": "none"
     },
     "config-utils": {

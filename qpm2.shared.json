@@ -82,7 +82,7 @@
         "qmod": "required"
       },
       "metacore-bs": {
-        "versionRange": "^1.0.4",
+        "versionRange": "^1.1.0",
         "qmod": "required"
       },
       "paper2_scotland2": {
@@ -108,7 +108,7 @@
         "qmod": "none"
       },
       "mod-scripts": {
-        "versionRange": "^1.0.4",
+        "versionRange": "^1.1.0",
         "qmod": "none"
       },
       "scotland2": {
@@ -205,23 +205,23 @@
     },
     "metacore": {
       "restoredVersion": "2.0.7",
-      "qpkgChecksum": "861b5bc089f51d1fbc63994b88d67b5e6adf82058034dab867d736f75f6dde5d",
+      "qpkgChecksum": "95e23721c44f3f373f0ccb5b2c943fbb465601bd27c2fb266714820dd77dff86",
       "restoredBinaries": [
         "build/libmetacore.so"
       ],
       "restoredEnv": {}
     },
     "metacore-bs": {
-      "restoredVersion": "1.0.4",
-      "qpkgChecksum": "d5af72bf6630455f2104f45a6570edf67562428445740b0e984a376fa05cd1fe",
+      "restoredVersion": "1.1.0",
+      "qpkgChecksum": "9209b3e72deb391a68970eb4b402545e8c40a280d7aa01fcae8d52f9b6cfaa7c",
       "restoredBinaries": [
         "build/libmetacore-bs.so"
       ],
       "restoredEnv": {}
     },
     "mod-scripts": {
-      "restoredVersion": "1.0.4",
-      "qpkgChecksum": "aa6df48f2cdef33e615d2b778851c39ed37165bf230cae860b1ccbee57d799f4",
+      "restoredVersion": "1.1.0",
+      "qpkgChecksum": "123c20b38ea0b91c6edd8d41add2dccd3a4c3ef9683acd6fabd19b53be6fb525",
       "restoredBinaries": [],
       "restoredEnv": {}
     },
