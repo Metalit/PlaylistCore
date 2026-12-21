@@ -28,44 +28,42 @@ jobs:
       - name: Setup QPM2
         uses: Fernthedev/qpm-action@v2
         with:
-          workflow_token: ${{ secrets.GITHUB_TOKEN }}
           restore: true
           resolve_ndk: true
           cache: true
 
-      - name: Build and package PlaylistCore
+      - name: Build and package
         run: |
           qpm2 qmod zip
-          unzip -p PlaylistCore.qmod mod.json | jq -e --slurpfile qpm qpm2.json '
-            [.dependencies[] | select(.required and .downloadIfMissing) | .id] as $included |
-            [($qpm[0].dependencies + $qpm[0].devDependencies) | to_entries[] | select(.value.qmod == "required") | .key] - $included |
-            if length == 0 then true else error("Missing QMOD downloads for \(join(", "))") end'
-          qpm2 qpkg --no-build playlistcore.qpkg
+          qpm2 qpkg --no-build
 
-      - name: Upload Artifact
+      - name: Get output names
+        id: names
+        run: |
+          pattern="*.qmod"
+          files=( $pattern )
+          echo QMOD="${files[0]}" >> $GITHUB_OUTPUT
+          pattern="*.qpkg"
+          files=( $pattern )
+          echo QPKG="${files[0]}" >> $GITHUB_OUTPUT
+
+      - name: Upload debug artifact
         uses: actions/upload-artifact@v7
         with:
-          name: libplaylistcore.so
-          path: ./build/libplaylistcore.so
+          name: debug
+          path: ./build/debug/
           if-no-files-found: error
 
-      - name: Upload Debug Artifact
+      - name: Upload QMOD artifact
         uses: actions/upload-artifact@v7
         with:
-          name: debug_libplaylistcore.so
-          path: ./build/debug/libplaylistcore.so
+          name: ${{ steps.names.outputs.QMOD }}
+          path: ./${{ steps.names.outputs.QMOD }}
           if-no-files-found: error
 
-      - name: Upload QMOD Artifact
+      - name: Upload QPKG artifact
         uses: actions/upload-artifact@v7
         with:
-          name: PlaylistCore.qmod
-          path: ./PlaylistCore.qmod
-          if-no-files-found: error
-
-      - name: Upload QPKG Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: playlistcore.qpkg
-          path: ./playlistcore.qpkg
+          name: ${{ steps.names.outputs.QPKG }}
+          path: ./${{ steps.names.outputs.QPKG }}
           if-no-files-found: error

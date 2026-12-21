@@ -7,7 +7,7 @@
   "modloader": "Scotland2",
   "packageId": "${game_id}",
   "packageVersion": "${game_version}",
-  "description": "Loads playlists and provides lots of functionality to other mods.",
+  "description": "Loads your playlists!",
   "coverImage": "cover.png",
   "dependencies": [],
   "lateModFiles": [

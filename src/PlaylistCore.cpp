@@ -1,10 +1,10 @@
 #include "PlaylistCore.hpp"
 
+#include "Assets.hpp"
 #include "Main.hpp"
 #include "Settings.hpp"
 #include "SpriteCache.hpp"
 #include "Utils.hpp"
-#include "assets.hpp"
 #include "beatsaverplusplus/BeatSaver.hpp"
 #include "bsml/BSML/MainThreadScheduler.hpp"
 #include "metacore-bs/songs.hpp"
@@ -54,7 +54,7 @@ namespace PlaylistCore {
     UnityEngine::Sprite* GetDefaultCoverImage() {
         if (auto ret = HasCachedSprite("default"))
             return ret;
-        auto ret = BSML::Lite::ArrayToSprite(IncludedAssets::LevelPack_png);
+        auto ret = BSML::Lite::ArrayToSprite(Assets::LevelPack_png);
         CacheSprite(ret, "default");
         return ret;
     }

@@ -11,12 +11,12 @@
 #define DECLARE_ASSET_NS(namespaze, name, binary) \
     namespace namespaze { DECLARE_ASSET(name, binary) }
 
-namespace IncludedAssets {
+namespace Assets {
     namespace Externs {
-        extern "C" uint8_t _binary_IncludedAssets_LevelPack_png_start[];
-        extern "C" uint8_t _binary_IncludedAssets_LevelPack_png_end[];
+        extern "C" uint8_t _binary_Assets_LevelPack_png_start[];
+        extern "C" uint8_t _binary_Assets_LevelPack_png_end[];
     }
 
     // LevelPack.png
-    DECLARE_ASSET(LevelPack_png, IncludedAssets_LevelPack_png);
+    DECLARE_ASSET(LevelPack_png, Assets_LevelPack_png);
 }

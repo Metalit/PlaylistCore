@@ -1,9 +1,12 @@
 {
+  "$schema": "https://raw.githubusercontent.com/QuestPackageManager/QPM.Package/refs/heads/main/qpm.schema.json",
   "configVersion": "2.0.0",
   "id": "playlistcore",
-  "version": "1.7.3",
+  "version": "1.8.0",
   "additionalData": {
-    "description": "Playlist loading and management for Beat Saber on Quest",
+    "description": "Playlist loading and management APIs for Beat Saber on Quest",
+    "author": "Metalit",
+    "license": "GNUv3",
     "url": "https://github.com/Metalit/PlaylistCore"
   },
   "workspace": {
@@ -13,13 +16,14 @@
       ],
       "copy": [
         "qpm2 s build",
-        "python ./extern/includes/mod-scripts/cpy.py $0:?"
+        "python ./extern/includes/mod-scripts/cpy.py $0:?",
+        "qpm2 s restart"
       ],
       "debug": [
-        "python ./extern/includes/mod-scripts/dbg.py $0:?"
+        "python ./extern/includes/mod-scripts/debug.py $0:?"
       ],
       "log": [
-        "python ./extern/includes/mod-scripts/log.py -t PlaylistCore $0:?"
+        "python ./extern/includes/mod-scripts/log.py $0:?"
       ],
       "profile": [
         "python ./extern/includes/mod-scripts/profile.py $0:?"
@@ -39,14 +43,14 @@
     "cmake": true
   },
   "qmod": {
-    "id": "playlistcore",
-    "template": "mod.template.json",
     "output": "PlaylistCore.qmod",
+    "template": "mod.template.json",
     "searchDirs": [
       "./build",
       "./extern/libs"
     ],
-    "includeFiles": []
+    "includeFiles": [],
+    "id": "playlistcore"
   },
   "dependencies": {
     "beatsaber-hook": {
@@ -61,25 +65,44 @@
       "versionRange": "^1.1.0",
       "qmod": "required"
     },
-    "paper2_scotland2": {
-      "versionRange": "^4.8.1",
-      "qmod": "required"
-    },
     "flamingo": {
       "versionRange": "^1.3.3",
       "qmod": "required"
     },
-    "songcore": {
-      "versionRange": "^1.4.0",
+    "lapiz": {
+      "versionRange": "^0.4.0"
+    },
+    "paper2_scotland2": {
+      "versionRange": "^4.8.1",
       "qmod": "required"
     },
     "reflectcpp": {
       "versionRange": "^0.27.1",
       "qmod": "required"
     },
+    "songcore": {
+      "versionRange": "^1.4.0",
+      "qmod": "required"
+    }
+  },
+  "devDependencies": {
+    "beatsaverplusplus": {
+      "versionRange": "^0.3.0",
+      "qmod": "required"
+    },
+    "tinyxml2": {
+      "versionRange": "^10.0.0"
+    },
     "bsml": {
       "versionRange": "^0.7.0",
       "qmod": "required"
+    },
+    "config-utils": {
+      "versionRange": "^3.2.0",
+      "qmod": "none"
+    },
+    "libcurl": {
+      "versionRange": "^8.23.0"
     },
     "metacore": {
       "versionRange": "^2.0.7",
@@ -89,27 +112,17 @@
       "versionRange": "^1.1.0",
       "qmod": "required"
     },
-    "web-utils": {
-      "versionRange": "^1.0.0",
-      "qmod": "required"
-    },
-    "beatsaverplusplus": {
-      "versionRange": "^0.3.0",
-      "qmod": "required"
-    }
-  },
-  "devDependencies": {
-    "scotland2": {
-      "versionRange": "^0.1.10",
-      "qmod": "none"
-    },
     "mod-scripts": {
       "versionRange": "^1.1.0",
       "qmod": "none"
     },
-    "config-utils": {
-      "versionRange": "^3.2.0",
+    "scotland2": {
+      "versionRange": "^0.1.10",
       "qmod": "none"
+    },
+    "web-utils": {
+      "versionRange": "^1.0.0",
+      "qmod": "required"
     }
   },
   "dependenciesDirectory": "extern",

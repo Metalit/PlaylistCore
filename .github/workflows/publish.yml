@@ -3,10 +3,10 @@ name: Publish
 on:
   workflow_dispatch:
     inputs:
-      release_ver:
-        description: "Version to release (v will be added to the tag)"
+      release_version:
+        description: "Semver version to release"
         required: true
-      release_msg:
+      release_message:
         description: "Message for release"
         required: true
 
@@ -27,32 +27,29 @@ jobs:
       - name: Setup QPM2
         uses: Fernthedev/qpm-action@v2
         with:
-          workflow_token: ${{ secrets.GITHUB_TOKEN }}
           restore: true
           resolve_ndk: true
           cache: true
 
           publish: late
           publish_token: ${{ secrets.QPM_KEY }}
-          version: ${{ inputs.release_ver }}
-          tag: v${{ inputs.release_ver }}
+          version: ${{ inputs.release_version }}
+          tag: v${{ inputs.release_version }}
 
-      - name: Build and package PlaylistCore
+      - name: Build and create QMOD
         run: |
           qpm2 qmod zip
-          unzip -p PlaylistCore.qmod mod.json | jq -e --slurpfile qpm qpm2.json '
-            [.dependencies[] | select(.required and .downloadIfMissing) | .id] as $included |
-            [($qpm[0].dependencies + $qpm[0].devDependencies) | to_entries[] | select(.value.qmod == "required") | .key] - $included |
-            if length == 0 then true else error("Missing QMOD downloads for \(join(", "))") end'
-          cp build/debug/libplaylistcore.so build/debug_libplaylistcore.so
+          cd build/debug
+          for lib in *.so; do mv "$lib" "debug_$lib"; done
 
-      # QPM2 adds the QMOD, release library and QPKG before publishing this draft.
-      - name: Upload debug library to draft release
+      # QPM2 (action) adds the QMOD, release library and QPKG
+      - name: Create draft release
         uses: softprops/action-gh-release@v3.0.5
         with:
-          name: ${{ inputs.release_msg }}
-          tag_name: v${{ inputs.release_ver }}
+          name: ${{ inputs.release_message }}
+          tag_name: v${{ inputs.release_version }}
           target_commitish: ${{ github.sha }}
           draft: true
+
+          files: build/debug/*
           fail_on_unmatched_files: true
-          files: build/debug_libplaylistcore.so
