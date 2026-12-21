@@ -1,6 +1,6 @@
 #pragma once
 
-#include "paper2_scotland2/shared/logger.hpp"
+#include "paper2_scotland2/logger.hpp"
 
 static constexpr auto logger = Paper::ConstLoggerContext(MOD_ID);
 
@@ -16,7 +16,7 @@ static constexpr auto logger = Paper::ConstLoggerContext(MOD_ID);
 std::string GetPlaylistsPath();
 std::string GetCoversPath();
 
-#include "songcore/shared/SongLoader/RuntimeSongLoader.hpp"
+#include "songcore/SongLoader/RuntimeSongLoader.hpp"
 
 #define CustomLevelPrefixID SongCore::SongLoader::RuntimeSongLoader::CUSTOM_LEVEL_PREFIX_ID
 #define CustomLevelPackPrefixID SongCore::SongLoader::RuntimeSongLoader::CUSTOM_LEVEL_PACK_PREFIX_ID

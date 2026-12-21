@@ -1,8 +1,8 @@
 #include "Types/Scroller.hpp"
 
 #include "Main.hpp"
-#include "bsml/shared/Helpers/getters.hpp"
-#include "metacore/shared/delegates.hpp"
+#include "bsml/Helpers/getters.hpp"
+#include "metacore/delegates.hpp"
 
 #include "GlobalNamespace/AnnotatedBeatmapLevelCollectionsGridView.hpp"
 #include "GlobalNamespace/AnnotatedBeatmapLevelCollectionsViewController.hpp"

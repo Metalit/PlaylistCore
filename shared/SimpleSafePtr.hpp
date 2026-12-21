@@ -1,6 +1,6 @@
 #pragma once
 
-#include "beatsaber-hook/shared/api.hpp"
+#include "beatsaber-hook/api.hpp"
 
 #define NULL_CHECK(check, ret) CRASH_UNLESS(check); return ret;
 

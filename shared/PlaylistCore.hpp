@@ -1,8 +1,8 @@
 #pragma once
 
 #include "SimpleSafePtr.hpp"
-#include "songcore/shared/SongLoader/CustomBeatmapLevelsRepository.hpp"
-#include "songcore/shared/SongLoader/CustomLevelPack.hpp"
+#include "songcore/SongLoader/CustomBeatmapLevelsRepository.hpp"
+#include "songcore/SongLoader/CustomLevelPack.hpp"
 
 #include "GlobalNamespace/BeatmapLevel.hpp"
 #include "Types/BPList.hpp"

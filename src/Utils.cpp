@@ -2,9 +2,9 @@
 
 #include "Main.hpp"
 #include "PlaylistCore.hpp"
-#include "metacore/shared/strings.hpp"
-#include "songcore/shared/SongCore.hpp"
-#include "songcore/shared/SongLoader/RuntimeSongLoader.hpp"
+#include "metacore/strings.hpp"
+#include "songcore/SongCore.hpp"
+#include "songcore/SongLoader/RuntimeSongLoader.hpp"
 
 #include <algorithm>
 #include <filesystem>

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "reflectcpp/include/rfl.hpp"
+#include "rfl.hpp"
 
 namespace PlaylistCore {
     struct Difficulty {
